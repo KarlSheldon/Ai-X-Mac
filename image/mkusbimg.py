@@ -96,7 +96,7 @@ def main():
             "S", "C", "Libs", "Devs", "L", "Plugins", "REXX", "Rexxc", "Tests",
             "Classes", "Locale", "Storage", "Expansion", "System", "Tools",
             "Utilities", "Prefs", "WBStartup", "Fonts", "MUI", "MUI/Libs",
-            "MUI/Libs/mui", "MUI/Demos", "MUI/Docs", "NDK", "bin", "etc",
+            "MUI/Libs/mui", "MUI/Demos", "MUI/Docs", "Demos", "NDK", "bin", "etc",
             "tmp", "root", "usr/local/bin"
         ]:
             os.makedirs(os.path.join(sys_dir, d), exist_ok=True)
@@ -390,7 +390,8 @@ def main():
             print(f"[mkusbimg] Staged /usr/bin/amigaweb ({os.path.getsize(aw_dst) // 1024} KiB)")
         for aw_app in ("amigawebirc", "amitelnet", "amigaftp60", "amijs", "amiwork",
                        "amigamarkdown", "amigajson", "amigapdf", "aixhelp", "amidock", "sysspeed",
-                       "aminetsearch", "aixdev", "amigaconv"):
+                       "aminetsearch", "aixdev", "amigaconv",
+                       "boingball", "bobsdemo", "pascalsprites"):
             sp = os.path.join(build_dir, aw_app)
             if os.path.isfile(sp):
                 dp = os.path.join(sys_dir, "usr", "bin", aw_app)
@@ -398,6 +399,13 @@ def main():
                 shutil.copy2(sp, dp)
                 os.chmod(dp, 0o755)
                 print(f"[mkusbimg] Staged /usr/bin/{aw_app} ({os.path.getsize(dp) // 1024} KiB)")
+        _pas_spr_src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                    "pascal", "examples", "pascal_sprite_demo.pas")
+        if os.path.isfile(_pas_spr_src):
+            _demo_dir = os.path.join(sys_dir, "Demos")
+            os.makedirs(_demo_dir, exist_ok=True)
+            shutil.copy2(_pas_spr_src, os.path.join(_demo_dir, "pascal_sprite_demo.pas"))
+            print("[mkusbimg] Staged SYS:Demos/pascal_sprite_demo.pas")
         # Stage all 10 PDF manuals + catalog.txt for AiXHelp & AmigaPDF
         _repo_root_pdf = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         pdf_src_dir = os.path.join(_repo_root_pdf, "docs", "pdf")

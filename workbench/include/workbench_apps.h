@@ -137,6 +137,7 @@ void wb_app_hdinstall(void);
 void wb_app_rexxmast(void);
 void wb_app_aminetsearch(const char *arg);
 void wb_app_aixdev(const char *arg);
+void wb_app_aixasm(const char *arg);
 void wb_app_amigaweb(const char *url);
 void wb_app_bp7ide(const char *file);
 void wb_app_amigawebirc(const char *arg);
@@ -150,6 +151,9 @@ void wb_app_amigapdf(const char *file);
 void wb_app_aixhelp(const char *arg);
 void wb_app_amidock(const char *arg);
 void wb_app_sysspeed(const char *arg);
+void wb_app_boingball(const char *arg);
+void wb_app_bobsdemo(const char *arg);
+void wb_app_pascalsprites(const char *arg);
 
 typedef struct wb_downloads_prefs {
     char dir_amiga[160];

@@ -3093,6 +3093,7 @@ def main():
         ("NDK", (200,160,50)), ("MUI", (105,75,180)), ("MUI/Libs", (100,105,165)),
         ("MUI/Libs/mui", (120,85,185)), ("MUI/Demos", (75,145,195)), ("MUI/Docs", (205,165,65)),
         ("Documentation", (45,110,175)), ("Documentation/PDF", (190,55,55)),
+        ("Demos", (215,65,65)),
     ]
     for d, col in drawer_defs:
         wt = 5 if d == "Trashcan" else 2
@@ -3120,7 +3121,7 @@ def main():
             ("PrintFiles",(150,150,155)), ("PrintPreview",(110,145,195)), ("Scanner",(90,145,195)), ("AmigaWeb",(35,120,210)), ("BP7IDE",(20,50,175)), ("CMD",(150,150,155)),
             ("AmigaWebIRC",(40,145,195)), ("AmiTelnet",(55,105,155)), ("AmigaFTP60",(65,155,115)), ("AmiJS",(205,165,45)),
             ("AmiWork",(95,125,185)), ("AmigaMarkdown",(70,135,175)), ("AmigaJSON",(175,125,55)), ("AmigaPDF",(185,60,60)),
-            ("SysSpeed",(52,185,125)), ("KModCtl",(115,135,165)), ("AminetSearch",(45,155,205)), ("AiXDev",(45,95,195)), ("AiXHelp",(55,145,195)),
+            ("SysSpeed",(52,185,125)), ("KModCtl",(115,135,165)), ("AminetSearch",(45,155,205)), ("AiXDev",(45,95,195)), ("AiXAsm",(65,90,210)), ("AiXHelp",(55,145,195)),
             ("GraphicDump",(150,150,155)), ("InitPrinter",(150,150,155)), ("PrepCard",(150,150,155)), ("Lacer",(150,150,155)),
         ],
         "Tools/Commodities": [
@@ -3140,6 +3141,9 @@ def main():
         ],
         "MUI": [
             ("MUI",(105,75,180)), ("PSI",(85,125,195)),
+        ],
+        "Demos": [
+            ("BoingBall",(220,45,45)), ("BobsDemo",(55,165,225)), ("PascalSprites",(85,190,95)),
         ],
     }
     app_tooltypes = {
