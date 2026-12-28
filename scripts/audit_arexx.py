@@ -55,6 +55,7 @@ def main():
         ("SYSSPEED", "apps/sysspeed/sysspeed.c"),
         ("AMINETSEARCH", "apps/aminetsearch/aminetsearch.c"),
         ("AIXDEV", "apps/aixdev/aixdev_main.c"),
+        ("AIXASM", "apps/aixasm/aixasm_main.c"),
         ("AIXHELP", "apps/aixhelp/aixhelp.c"),
     ]
     bad_apps = []
@@ -64,8 +65,8 @@ def main():
                     "amiga_rexx_port_reply", "amiga_rexx_port_close"):
             if tok not in src:
                 bad_apps.append(f"{port}:{tok}")
-    check(f"POSIX ELF app ARexx ports ({len(elf_apps)}/14)", not bad_apps,
-          f"missing={bad_apps}" if bad_apps else "all 14 wired")
+    check(f"POSIX ELF app ARexx ports ({len(elf_apps)}/15)", not bad_apps,
+          f"missing={bad_apps}" if bad_apps else "all 15 wired")
 
     # 3. All 4 ARexx function libraries
     bifs = read("arexx/engine/arexx_bifs.c")

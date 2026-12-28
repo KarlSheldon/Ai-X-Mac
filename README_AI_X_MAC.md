@@ -1,9 +1,9 @@
 # Ai-X Mac (`Ai XBench 64 v0.7` — Apple Silicon AArch64 Fork)
 
-**Ai-X Mac** is the AArch64 / Apple Silicon (M4 / M5 / M6) fork of **KarlSheldon/AI-X** (`dce434b`). It shares the entire clean-room **Ai XBench 64 v0.7** / **Ai X Rom v.07** / **Ai X Shell** OS stack (Kickstart 40.68 / Workbench 40.42 compatibility) while replacing the x86_64 bootloader and low-level HAL with a freestanding AArch64 UEFI bootloader (`BOOTAA64.EFI`) and Apple Silicon-aware microkernel (`ukernel_arm64.elf`).
+**Ai-X Mac** is the AArch64 / Apple Silicon (M4 / M5 / M6) fork of **KarlSheldon/AI-X** (`d44c0a8`). It shares the entire clean-room **Ai XBench 64 v0.7** / **Ai X Rom v.07** / **Ai X Shell** OS stack (Kickstart 40.68 / Workbench 40.42 compatibility) while replacing the x86_64 bootloader and low-level HAL with a freestanding AArch64 UEFI bootloader (`BOOTAA64.EFI`) and Apple Silicon-aware microkernel (`ukernel_arm64.elf`).
 
 ## Repository Relationship
-- **Upstream (x86_64 PC / VirtualBox / QEMU):** `https://github.com/KarlSheldon/AI-X` (commit `dce434b`)
+- **Upstream (x86_64 PC / VirtualBox / QEMU):** `https://github.com/KarlSheldon/AI-X` (commit `d44c0a8`)
 - **This Fork (AArch64 Apple Silicon / QEMU virt):** `https://github.com/KarlSheldon/Ai-X-Mac`
 
 ## Quick Start

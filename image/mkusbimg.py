@@ -150,6 +150,7 @@ def main():
                 "Assign LIBS: MUI:Libs ADD\n"
                 "Assign NDK: SYS:NDK\n"
                 "Assign INCLUDE: NDK:Include_H\n"
+                "Assign INCLUDE_I: NDK:Include_I\n"
                 "Assign AUTODOCS: NDK:Autodocs\n"
                 "BindDrivers\n"
                 "LoadMonDrvs\n"
@@ -390,7 +391,7 @@ def main():
             print(f"[mkusbimg] Staged /usr/bin/amigaweb ({os.path.getsize(aw_dst) // 1024} KiB)")
         for aw_app in ("amigawebirc", "amitelnet", "amigaftp60", "amijs", "amiwork",
                        "amigamarkdown", "amigajson", "amigapdf", "aixhelp", "amidock", "sysspeed",
-                       "aminetsearch", "aixdev", "amigaconv",
+                       "aminetsearch", "aixdev", "amigaconv", "aixasm",
                        "boingball", "bobsdemo", "pascalsprites"):
             sp = os.path.join(build_dir, aw_app)
             if os.path.isfile(sp):
@@ -406,6 +407,48 @@ def main():
             os.makedirs(_demo_dir, exist_ok=True)
             shutil.copy2(_pas_spr_src, os.path.join(_demo_dir, "pascal_sprite_demo.pas"))
             print("[mkusbimg] Staged SYS:Demos/pascal_sprite_demo.pas")
+        if os.path.isfile(os.path.join(sys_dir, "usr", "bin", "aixasm")):
+            ub = os.path.join(sys_dir, "usr", "bin")
+            for sym_nm in ("asm60", "disasm60", "aixmon", "hunkview"):
+                sp = os.path.join(ub, sym_nm)
+                if os.path.lexists(sp):
+                    os.unlink(sp)
+                os.symlink("aixasm", sp)
+        # Stage 68060 assembly system includes (.i) and example sources
+        _repo_root_asm = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        asm_inc_src = os.path.join(_repo_root_asm, "ndk", "include_asm")
+        if os.path.isdir(asm_inc_src):
+            for rel_dst in (("NDK", "Include_I"), ("Include", "Asm")):
+                dst_inc = os.path.join(sys_dir, *rel_dst)
+                copy_tree_symlinks(asm_inc_src, dst_inc)
+            print("[mkusbimg] Staged 68060 assembly includes -> SYS:NDK/Include_I/ & SYS:Include/Asm/")
+        asm_ex_src = os.path.join(_repo_root_asm, "apps", "aixasm", "examples")
+        if os.path.isdir(asm_ex_src):
+            dst_ex = os.path.join(sys_dir, "Examples", "Asm")
+            copy_tree_symlinks(asm_ex_src, dst_ex)
+            print("[mkusbimg] Staged 68060 assembly examples -> SYS:Examples/Asm/")
+        rexx_dir = os.path.join(sys_dir, "REXX")
+        os.makedirs(rexx_dir, exist_ok=True)
+        with open(os.path.join(rexx_dir, "aixasm_demo.rexx"), "w", encoding="utf-8", newline="\n") as rf:
+            rf.write(
+                "/* AiXAsm 1.0 ARexx Automation Demo */\n"
+                "OPTIONS RESULTS\n"
+                "IF SHOW('P', 'AIXASM.1') THEN DO\n"
+                "  ADDRESS 'AIXASM.1'\n"
+                "  'STATUS'; SAY 'AiXAsm status:' RESULT\n"
+                "  'ASSEMBLE'; SAY 'Assemble:' RESULT\n"
+                "  'PROFILE'; SAY 'Profile:' RESULT\n"
+                "  'AISEARCH 68060 pOEP pairing'; SAY 'AI:' RESULT\n"
+                "END\n"
+                "ELSE DO\n"
+                "  ADDRESS COMMAND\n"
+                "  '/usr/bin/aixasm --rexx-cmd \"STATUS\"'; SAY 'AiXAsm status:' RESULT\n"
+                "  '/usr/bin/aixasm --rexx-cmd \"ASSEMBLE\"'; SAY 'Assemble:' RESULT\n"
+                "  '/usr/bin/aixasm --rexx-cmd \"PROFILE\"'; SAY 'Profile:' RESULT\n"
+                "  '/usr/bin/aixasm --rexx-cmd \"AISEARCH 68060 pOEP pairing\"'; SAY 'AI:' RESULT\n"
+                "END\n"
+                "EXIT 0\n"
+            )
         # Stage all 10 PDF manuals + catalog.txt for AiXHelp & AmigaPDF
         _repo_root_pdf = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         pdf_src_dir = os.path.join(_repo_root_pdf, "docs", "pdf")

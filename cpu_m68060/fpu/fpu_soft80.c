@@ -8,11 +8,23 @@
 static void mul64x64(uint64_t a, uint64_t b, uint64_t *hi, uint64_t *lo) {
     *lo = _umul128(a, b, hi);
 }
-#else
+#elif defined(__SIZEOF_INT128__)
 static void mul64x64(uint64_t a, uint64_t b, uint64_t *hi, uint64_t *lo) {
     __uint128_t p = (__uint128_t)a * (__uint128_t)b;
     *lo = (uint64_t)p;
     *hi = (uint64_t)(p >> 64);
+}
+#else
+static void mul64x64(uint64_t a, uint64_t b, uint64_t *hi, uint64_t *lo) {
+    uint64_t a0 = a & 0xFFFFFFFFULL, a1 = a >> 32;
+    uint64_t b0 = b & 0xFFFFFFFFULL, b1 = b >> 32;
+    uint64_t p00 = a0 * b0;
+    uint64_t p01 = a0 * b1;
+    uint64_t p10 = a1 * b0;
+    uint64_t p11 = a1 * b1;
+    uint64_t mid = (p00 >> 32) + (p01 & 0xFFFFFFFFULL) + (p10 & 0xFFFFFFFFULL);
+    *lo = (p00 & 0xFFFFFFFFULL) | (mid << 32);
+    *hi = p11 + (p01 >> 32) + (p10 >> 32) + (mid >> 32);
 }
 #endif
 

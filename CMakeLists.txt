@@ -144,6 +144,23 @@ if(BUILD_HOST_TESTS)
     target_compile_definitions(test_tcpip_stack PRIVATE K68_NET_HOST_TEST)
     add_test(NAME tcpip_bsdsocket_stack COMMAND test_tcpip_stack)
 
+    add_executable(test_aixasm
+        apps/aixasm/aixasm_syntax.c
+        apps/aixasm/aixasm_hunk.c
+        apps/aixasm/aixasm_asm.c
+        apps/aixasm/aixasm_disasm.c
+        apps/aixasm/aixasm_dbg.c
+        apps/aixasm/aixasm_mon.c
+        apps/aixasm/aixasm_gemini.c
+        cpu_m68060/core/cpu_060.c
+        cpu_m68060/fpu/fline_060.c
+        cpu_m68060/fpu/fpu_soft80.c
+        cpu_m68060/mmu/mmu_060.c
+        tests/aixasm/test_aixasm.c
+    )
+    target_include_directories(test_aixasm PRIVATE apps/aixasm cpu_m68060/include)
+    add_test(NAME aixasm_68060_suite COMMAND test_aixasm ${CMAKE_SOURCE_DIR})
+
     add_executable(elf2hunk ndk/tools/elf2hunk.c)
     add_executable(flexcat ndk/tools/flexcat.c)
     if(UNIX)
@@ -505,6 +522,11 @@ if(BUILD_M68K_OS)
         "poseidon.library:poseidon_lib.c:"
         "toolbar.library:toolbar_lib.c:"
         "classact.library:classact_lib.c:"
+        "wbstart.library:wbstart_lib.c:"
+        "mpega.library:mpega_lib.c:"
+        "agl.library:agl_lib.c:"
+        "aglu.library:aglu_lib.c:"
+        "aglut.library:aglut_lib.c:"
     )
     set(AMINET_LIB_DEPS "")
     foreach(_spec ${AMINET_LIB_SPECS})
@@ -525,7 +547,7 @@ if(BUILD_M68K_OS)
                         -I${CMAKE_SOURCE_DIR}/libs/aminet ${_def_flag}
                         ${CMAKE_SOURCE_DIR}/libs/aminet/${_src_name} -lgcc -o "${_elf_out}"
                 COMMAND $<TARGET_FILE:elf2hunk> "${_elf_out}" "${_lib_out}"
-                DEPENDS libs/aminet/${_src_name} ${AMINET_LIB_COMMON} ${AMINET_LIB_LD} elf2hunk
+                DEPENDS libs/aminet/${_src_name} ${AMINET_LIB_COMMON} libs/aminet/stormmesa_internal.h ${AMINET_LIB_LD} elf2hunk
             )
         else()
             add_custom_command(
@@ -536,7 +558,7 @@ if(BUILD_M68K_OS)
                         -I${CMAKE_SOURCE_DIR}/libs/aminet
                         ${CMAKE_SOURCE_DIR}/libs/aminet/${_src_name} -lgcc -o "${_elf_out}"
                 COMMAND $<TARGET_FILE:elf2hunk> "${_elf_out}" "${_lib_out}"
-                DEPENDS libs/aminet/${_src_name} ${AMINET_LIB_COMMON} ${AMINET_LIB_LD} elf2hunk
+                DEPENDS libs/aminet/${_src_name} ${AMINET_LIB_COMMON} libs/aminet/stormmesa_internal.h ${AMINET_LIB_LD} elf2hunk
             )
         endif()
         list(APPEND AMINET_LIB_DEPS "${_lib_out}")
@@ -1144,6 +1166,44 @@ if(BUILD_USB_IMAGE AND BUILD_UEFI_TARGET AND BUILD_M68K_OS AND BUILD_HOST_TESTS)
         )
         add_custom_target(amigaconv_m68k ALL DEPENDS ${AMIGACONV_BIN})
 
+        set(AIXASM_BIN ${CMAKE_BINARY_DIR}/aixasm)
+        add_custom_command(
+            OUTPUT ${AIXASM_BIN}
+            COMMAND ${M68K_GCC} ${AW_C_FLAGS} -DAIXASM_HAS_CURL
+                    -I${CMAKE_SOURCE_DIR}/apps/aixasm
+                    -I${CMAKE_SOURCE_DIR}/cpu_m68060/include
+                    -I${CMAKE_SOURCE_DIR}/pascal/ide
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_main.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_syntax.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_hunk.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_asm.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_disasm.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_dbg.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_mon.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_gemini.c
+                    ${CMAKE_SOURCE_DIR}/cpu_m68060/core/cpu_060.c
+                    ${CMAKE_SOURCE_DIR}/cpu_m68060/fpu/fline_060.c
+                    ${CMAKE_SOURCE_DIR}/cpu_m68060/fpu/fpu_soft80.c
+                    ${CMAKE_SOURCE_DIR}/cpu_m68060/mmu/mmu_060.c
+                    ${NDK_LIBAMIGA_ELF}
+                    -Wl,--start-group -lcurl -lnghttp2 -lmbedtls -lmbedx509 -lmbedcrypto -lbrotlidec -lbrotlicommon -lz -Wl,--end-group
+                    -lm -lpthread -latomic -ldl
+                    -o ${AIXASM_BIN}.unstripped
+            COMMAND ${M68K_STRIP} --strip-unneeded -o ${AIXASM_BIN} ${AIXASM_BIN}.unstripped
+            COMMAND ${CMAKE_COMMAND} -E remove -f ${AIXASM_BIN}.unstripped
+            DEPENDS ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm.h
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_main.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_syntax.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_hunk.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_asm.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_disasm.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_dbg.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_mon.c
+                    ${CMAKE_SOURCE_DIR}/apps/aixasm/aixasm_gemini.c
+                    ${NDK_LIBAMIGA_ELF}
+        )
+        add_custom_target(aixasm_m68k ALL DEPENDS ${AIXASM_BIN})
+
         set(BOINGBALL_BIN ${CMAKE_BINARY_DIR}/boingball)
         add_custom_command(
             OUTPUT ${BOINGBALL_BIN}
@@ -1194,7 +1254,7 @@ if(BUILD_USB_IMAGE AND BUILD_UEFI_TARGET AND BUILD_M68K_OS AND BUILD_HOST_TESTS)
         )
         add_custom_target(pascalsprites_m68k ALL DEPENDS ${PASCALSPRITES_BIN})
 
-        set(AMIGAWORK_BINS ${AWIRC_BIN} ${AMITELNET_BIN} ${AMIGAFTP60_BIN} ${AMIJS_BIN} ${AMIWORK_BIN} ${AMIGAMARKDOWN_BIN} ${AMIGAJSON_BIN} ${AMIGAPDF_BIN} ${AIXHELP_BIN} ${AMIDOCK_BIN} ${SYSSPEED_BIN} ${AMINETSEARCH_BIN} ${AIXDEV_BIN} ${AMIGACONV_BIN} ${BOINGBALL_BIN} ${BOBSDEMO_BIN} ${PASCALSPRITES_BIN})
+        set(AMIGAWORK_BINS ${AWIRC_BIN} ${AMITELNET_BIN} ${AMIGAFTP60_BIN} ${AMIJS_BIN} ${AMIWORK_BIN} ${AMIGAMARKDOWN_BIN} ${AMIGAJSON_BIN} ${AMIGAPDF_BIN} ${AIXHELP_BIN} ${AMIDOCK_BIN} ${SYSSPEED_BIN} ${AMINETSEARCH_BIN} ${AIXDEV_BIN} ${AMIGACONV_BIN} ${AIXASM_BIN} ${BOINGBALL_BIN} ${BOBSDEMO_BIN} ${PASCALSPRITES_BIN})
     else()
         set(GDRIVED_BIN "")
         set(BP7_RTL_AMIGA "")

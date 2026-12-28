@@ -982,6 +982,11 @@ int arexx_send_to_port_ex(const char *port_name, const char *cmd, int want_res, 
     if (res_out && rsz) res_out[0] = '\0';
     if (!port_name || !port_name[0]) return 10;
     struct MsgPort *target = exec_find_port(port_name);
+    if (!target && !k68_strchr(port_name, '.')) {
+        char alt[48];
+        k68_snprintf(alt, sizeof(alt), "%s.1", port_name);
+        target = exec_find_port(alt);
+    }
     if (!target) return -1;
 
     struct MsgPort *reply_mp = exec_create_msgport();

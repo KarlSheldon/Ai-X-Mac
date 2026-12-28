@@ -188,3 +188,26 @@ int amiga_wb_win_chrome(int handle, int subop, void *arg1, unsigned long arg2) {
 int amiga_gpu_ctl(int subop, void *arg1, unsigned long arg2) {
     return (int)amiga_sys5(38, (long)subop, (long)(uintptr_t)arg1, (long)arg2, 0);
 }
+
+int amiga_mem_list_tasks(amiga_task_mem_info_t *out, unsigned long max_tasks) {
+    return (int)amiga_sys5(39, 0, (long)(uintptr_t)out, (long)max_tasks, 0);
+}
+
+int amiga_mem_read(long pid, unsigned long addr, void *dst, unsigned long len) {
+    amiga_mem_rw_req_t req;
+    req.pid  = (int32_t)pid;
+    req.addr = (uint32_t)addr;
+    req.buf  = (uint32_t)(uintptr_t)dst;
+    req.len  = (uint32_t)len;
+    return (int)amiga_sys5(39, 1, (long)(uintptr_t)&req, 0, 0);
+}
+
+int amiga_mem_write(long pid, unsigned long addr, const void *src, unsigned long len) {
+    amiga_mem_rw_req_t req;
+    req.pid  = (int32_t)pid;
+    req.addr = (uint32_t)addr;
+    req.buf  = (uint32_t)(uintptr_t)src;
+    req.len  = (uint32_t)len;
+    return (int)amiga_sys5(39, 2, (long)(uintptr_t)&req, 0, 0);
+}
+

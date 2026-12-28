@@ -1,0 +1,12 @@
+; ** Clean-room Ai XBench 64 v0.7 / AmigaOS 3.1/3.2 compatible include
+; ** File: libraries/gadtools.i
+; ** For AiXAsm 1.0 (MC68000-MC68060 + FPU + MMU)
+
+BUTTON_KIND EQU 1
+CHECKBOX_KIND EQU 2
+INTEGER_KIND EQU 3
+LISTVIEW_KIND EQU 4
+CYCLE_KIND EQU 7
+SLIDER_KIND EQU 11
+STRING_KIND EQU 12
+TEXT_KIND EQU 13

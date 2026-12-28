@@ -83,6 +83,7 @@ WB_SRCS=(
   kickstart/libs/mui_mcc.c
   kickstart/libs/ext_compat_libs.c
   kickstart/libs/reaction_classes.c
+  kickstart/libs/narrator_synth.c
   workbench/prefs/wb_prefs_iff.c
   tests/workbench/test_workbench_subsystems.c
 )
@@ -118,6 +119,15 @@ check_group "CPU" -Icpu_m68060/include -Ihost_ukernel/include -D_FILE_OFFSET_BIT
 check_group "FS"  -Ifilesystems/include -D_FILE_OFFSET_BITS=64 -- "${FS_SRCS[@]}"
 check_group "WB"  -Ikickstart/include -Iworkbench/include -Ifilesystems/include -- "${WB_SRCS[@]}"
 check_group "NET" -Im68k_kernel/include -DK68_NET_HOST_TEST -- "${NET_SRCS[@]}"
+check_group "AIXASM" -Iapps/aixasm -Icpu_m68060/include -- \
+  apps/aixasm/aixasm_syntax.c \
+  apps/aixasm/aixasm_hunk.c \
+  apps/aixasm/aixasm_asm.c \
+  apps/aixasm/aixasm_disasm.c \
+  apps/aixasm/aixasm_dbg.c \
+  apps/aixasm/aixasm_mon.c \
+  apps/aixasm/aixasm_gemini.c \
+  tests/aixasm/test_aixasm.c
 check_group "NDK" -D_CRT_SECURE_NO_WARNINGS -- "${NDK_SRCS[@]}"
 
 echo "  [HDR] host_ukernel/include/bootinfo.h"
@@ -252,8 +262,8 @@ for i, line in enumerate(cmake_lines, 1):
         if any(if_stack):
             print(f"FAIL: add_test inside if(UNIX) at CMakeLists.txt:{i}: {line}", file=sys.stderr)
             fail = 1
-if test_count != 5:
-    print(f"FAIL: expected 5 add_test() entries in CMakeLists.txt, found {test_count}", file=sys.stderr)
+if test_count != 6:
+    print(f"FAIL: expected 6 add_test() entries in CMakeLists.txt, found {test_count}", file=sys.stderr)
     fail = 1
 
 if fail:

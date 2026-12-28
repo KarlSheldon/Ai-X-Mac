@@ -176,6 +176,31 @@ typedef struct amiga_gpu_blit_req {
 } amiga_gpu_blit_req_t;
 
 int   amiga_gpu_ctl(int subop, void *arg1, unsigned long arg2);
+
+/* Safe Memory & Task Inspection bridge (SYS_AMIGA_LVO op 39) */
+#define AMIGA_LVO_MEM_INSPECT 39
+typedef struct amiga_task_mem_info {
+    uint32_t pid;         /* 0 = system/Exec region, >0 = POSIX/Workbench proc pid */
+    uint32_t state;
+    uint32_t code_start;  /* executable VMA or ROM/Exec base */
+    uint32_t code_size;
+    uint32_t data_start;  /* brk_base or data base */
+    uint32_t data_size;
+    uint32_t sp;          /* USP / stack pointer */
+    uint32_t pc;          /* current PC */
+    char     name[32];
+} amiga_task_mem_info_t;
+
+typedef struct amiga_mem_rw_req {
+    int32_t  pid;         /* 0 = physical RAM/ROM safe ranges, >0 = task virtual address */
+    uint32_t addr;
+    uint32_t buf;
+    uint32_t len;
+} amiga_mem_rw_req_t;
+
+int   amiga_mem_list_tasks(amiga_task_mem_info_t *out, unsigned long max_tasks);
+int   amiga_mem_read(long pid, unsigned long addr, void *dst, unsigned long len);
+int   amiga_mem_write(long pid, unsigned long addr, const void *src, unsigned long len);
 #endif
 
 #ifdef __cplusplus

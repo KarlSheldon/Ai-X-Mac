@@ -1,0 +1,10 @@
+; ** Clean-room Ai XBench 64 v0.7 / AmigaOS 3.1/3.2 compatible include
+; ** File: devices/audio.i
+; ** For AiXAsm 1.0 (MC68000-MC68060 + FPU + MMU)
+
+ADCMD_FREE EQU 9
+ADCMD_SETPREC EQU 10
+ADCMD_FINISH EQU 11
+ADCMD_PERVOL EQU 12
+ADCMD_LOCK EQU 13
+ADCMD_ALLOCATE EQU 32
