@@ -58,6 +58,8 @@ SRCS=(
     host_ukernel/drivers/gpu_hw_common.c
     host_ukernel/drivers/bluetooth.c
     host_ukernel/drivers/wpa2.c
+    host_ukernel/drivers/wifi_drivers.c
+    host_ukernel/drivers/mesa_x64_bridge.c
     host_ukernel/x64_app_host.c
     host_ukernel/ukernel_main.c
 )

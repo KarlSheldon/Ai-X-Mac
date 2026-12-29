@@ -57,12 +57,16 @@ void uk_net_register(const uk_net_ops_t *o)         { g_net_ops = o; }
 const uk_net_ops_t *uk_net_get(void)                { return g_net_ops; }
 void uk_x64_register(const uk_x64_ops_t *o)         { g_x64_ops = o; }
 const uk_x64_ops_t *uk_x64_get(void)                { return g_x64_ops; }
+static const uk_usb_serial_ops_t *g_usbser_ops = NULL;
+void uk_usb_serial_register(const uk_usb_serial_ops_t *o) { g_usbser_ops = o; }
+const uk_usb_serial_ops_t *uk_usb_serial_get(void)        { return g_usbser_ops; }
 
 void pci_init(void) {}
 int pci_dev_count(void) { return 0; }
 const pci_dev_t *pci_get_dev(int idx) { (void)idx; return NULL; }
 uint32_t pci_cfg_read32(uint8_t b, uint8_t d, uint8_t f, uint16_t o) { (void)b;(void)d;(void)f;(void)o; return 0xFFFFFFFFU; }
 void pci_cfg_write32(uint8_t b, uint8_t d, uint8_t f, uint16_t o, uint32_t v) { (void)b;(void)d;(void)f;(void)o;(void)v; }
+void pci_enable_busmaster(const pci_dev_t *d) { (void)d; }
 
 void sched_init(void) {}
 void kmod_init_subsystem(void) {}
@@ -71,15 +75,16 @@ int kmod_unload(const char *n) { (void)n; return -1; }
 int kmod_count(void) { return 0; }
 const uk_kmod_info_t *kmod_get(int i) { (void)i; return NULL; }
 
-int nvme_driver_init(void)    { return 0; }
-int ahci_driver_init(void)    { return 0; }
-int xhci_driver_init(void)    { return 0; }
-int ps2_hid_init(void)        { return 0; }
-int hda_driver_init(void)     { return 0; }
-int printer_driver_init(void) { return 0; }
-int midi_driver_init(void)    { return 0; }
-int scanner_driver_init(void) { return 0; }
-int net_driver_init(void)     { return 0; }
+int nvme_driver_init(void)       { return 0; }
+int ahci_driver_init(void)       { return 0; }
+int xhci_driver_init(void)       { return 0; }
+int ps2_hid_init(void)           { return 0; }
+int hda_driver_init(void)        { return 0; }
+int printer_driver_init(void)    { return 0; }
+int midi_driver_init(void)       { return 0; }
+int scanner_driver_init(void)    { return 0; }
+int usb_serial_driver_init(void) { return 0; }
+int net_driver_init(void)        { return 0; }
 
 void launch_mc68060_os(const BootInfo *bi) {
     kprintf("[M68K] Ai-X Mac Phase 1 HAL ready on %s (Apple M4-safe idle=%d).\n",
