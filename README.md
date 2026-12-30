@@ -1,47 +1,38 @@
-# Ai-X Mac — Ai XBench 64 v0.7 (Apple Silicon AArch64 Fork)
+<p align="center">
+  <img src="assets/branding/ami_x64_logo_tagline_cutout.png" alt="AmI x64 — Ami Compatible OS on X64 PC" width="420" />
+</p>
+
+# Ai-X Mac — AmI x64 v0.7 (Apple Silicon AArch64 Fork)
+
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 > **Source-Only GitHub Repository:** This repository contains **source code, headers, build scripts, and documentation only**. Prebuilt images (`Ai-X-Mac-UEFI-ARM64.img`, `BOOTAA64.EFI`, `ukernel_arm64.elf`, `Ai-X-Mac-src.tar.gz`) are published in the **Ai-X Mac** Google Drive folder.
 
-**Ai-X Mac** is the AArch64 / Apple Silicon (**M4 / M5 / M6**) fork of **[KarlSheldon/AI-X](https://github.com/KarlSheldon/AI-X)**, synced with the latest **Ai XBench 64 v0.7** / **Ai X Rom v.07** / **Ai X Shell** codebase (Kickstart `40.68` / Workbench `40.42` compatibility).
+**Ai-X Mac** is the AArch64 / Apple Silicon (**M4 / M5 / M6**) fork of **[KarlSheldon/AI-X](https://github.com/KarlSheldon/AI-X)**, synced with **AmI x64 v0.7** / **AmI x64 Rom v.07** / **AmI x64 Shell** (Kickstart `40.68` / Workbench `40.42` compatibility).
 
 ---
 
-## Included Applications & Subsystems (Synced with Main X64)
+## Included Applications & Subsystems (Synced with Main `AmI x64`)
 
-- **Core OS & Shared Drivers:** `Ai X Rom v.07` (AArch64 UEFI `BOOTAA64.EFI` + `ukernel_arm64.elf` Phase 1 HAL, M4-safe `YIELD/NOP` idle, ARM Generic Timer, PL011/S5L UART, PSCI poweroff/reboot, `gop_fb.c`, `gpu_hw_common.c`, IEEE 802.11i **WPA/WPA2**, **Bluetooth L2CAP+HIDP**, `x64_app_host.c`).
-- **Desktop & Shell (Shared OS Tree):** 13-Theme Live Engine, 9 Icon Sets, `AmiDock`, `MagicMenu`, `TaskManager`, 16 Commodities, 29+ Prefs editors (`DownloadsPrefs`, `DeviceSetup`, `Network`, `Bluetooth`, `Joypad`, `Shares`, `GDrivePrefs`), `toolbar.library` v47.1, 107 AmigaDOS commands, ARexx 1.15.
-- **Web, Internet & Productivity:** **`AmigaWeb 2.0`** (CSS2.1/3 engine, IFC/Flex/Grid/Float/2-pass Table, lazy 8-face FreeType, `aw_fast_ascii.h`, GIF/BMP/ICO/`data:image/`, HTTP/1.1 keep-alive, QuickJS/Wasm3/Lua 5.4), `AminetSearch 1.0`, `AmiWork`, `AmigaFTP60`, `AmiTelnet`, `AmigaWebIRC`, `AmiJS`, `AmigaMarkdown`, `AmigaJSON`, `GDRIVE:`, **`AmigaPDF 2.0`**, **`AiXHelp 1.0`**.
-- **Development, Speech & Demos:** GCC 13.3.0 (C/C++/Fortran/Obj-C/Obj-C++, **128/128** POSIX/glibc compliance), `AiXDev 1.0` + `amigaconv` (7 legacy toolchains), **`AiXAsm 1.0`**, Borland/Free Pascal (`bpc`/`BP7IDE`), NDK 3.2R4, **25** Aminet `.library` ports (incl. `wbstart`, `mpega`, StormMesa `agl`/`aglu`/`aglut`, `Listtree.mcc`), **Klatt-80 5-formant** `narrator.device` / `SPEAK:` / `Say`, `MultiView` + 120 DataTypes (upgraded Web DataTypes), `BoingBall`, `BOBsDemo`, `PascalSprites`.
+- **Core OS & Apple Silicon HAL:** `AmI x64 Rom v.07` (`BOOTAA64.EFI` + `ukernel_arm64.elf` Phase 1 HAL, M4-safe `YIELD/NOP` idle, ARM Generic Timer, PL011/S5L UART, PSCI poweroff/reboot, `gop_fb.c`, `gpu_hw_common.c`, IEEE 802.11i **WPA/WPA2**, **Bluetooth L2CAP+HIDP**, `x64_app_host.c`).
+- **Desktop, Splash & Shell:** Centered **AmI x64** launch splash with stereo whoosh dissolve, 13-Theme Engine, 9 Icon Sets, `AmiDock`, `MagicMenu`, `TaskManager`, 16 Commodities, 30+ Prefs editors, **`toolbar.library` v47.1**, **`ribbon.library` v47.1**, **Enhanced Clipboard v47.2** (`CLIP:0..15`, `ClipManager`, `Clipboard Prefs`), **MS Core + Google Web Fonts** (`scripts/install_web_fonts.sh`), 107 AmigaDOS commands, GNU Coreutils 9.5, ARexx 1.15.
+- **Suite & Productivity Apps:** **KarlSheldon Suite** (`AiWriter`, `AiPage`, `AiSheet`, `AmiGimp`, `AmigaBasic`, `ABasiC` w/ manuals & examples), **`Aerion Mail`** (from `hkdb/aerion`, OAuth2 Gmail/Contacts, `MAILTO:`), **`AmigaWeb 2.0`** (CSS3, MS Core Fonts preference, 13 upstream C libs, WebP/WebM/Wasm), **`AmI x64 Opus`**, **`AmI x64 Packer`**, `AminetSearch 1.0`, `AmiWork`, `AmigaFTP60`, `AmiTelnet`, `AmigaWebIRC`, `AmiJS`, `AmigaMarkdown`, `AmigaJSON`, `GDRIVE:`, `AmigaPDF 2.0`, `AmI x64 Help 1.0`.
+- **Development, Graphics & Media:** GCC 13.3.0, `glibc 2.39`, `ncurses 6.5`, `git 2.47.1`, `AmI x64 GitHub`, `MEmacs`, `AmI x64 Dev 1.0`, `amigaconv`, `AmI x64 Asm 1.0`, Borland/Free Pascal, **Mesa 3D / OpenGL / Vulkan / WebGL / Warp3D**, **X11R7 / Wayland**, `cybergraphics.library` v52.0, **Roadshow/AmiTCP/Miami + AmiSSL v5**, **EA IFF 85**, **103** Aminet `.library` files, **68** `.device` drivers, **171** DataTypes (`v47.5`), Klatt-80 `narrator.device`, `BoingBall`, `BOBsDemo`, `PascalSprites`.
 
 ---
 
-## Building from Source (Ubuntu 24.04 / Linux)
+## Build Instructions
 
-### 1. Install Cross-Build Dependencies
 ```bash
-sudo apt-get update && sudo apt-get install -y \
-  clang lld gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
-  mtools dosfstools gdisk qemu-system-aarch64 qemu-efi-aarch64
-```
-
-### 2. Build `BOOTAA64.EFI`, `ukernel_arm64.elf` & `Ai-X-Mac-UEFI-ARM64.img`
-```bash
-git clone https://github.com/KarlSheldon/Ai-X-Mac.git
-cd Ai-X-Mac
 bash scripts/build_aix_mac.sh
 ```
-*(Optional: set `KICKSTART_DIR=/path/to/roms` if `kickstart31.rom` and `kickstart31_ext.rom` are not in `/home/antigravity/AmigaDev/build/linux-full`.)*
 
-### 3. Test in QEMU AArch64 (`virt` + AAVMF)
-```bash
-qemu-system-aarch64 -M virt -cpu cortex-a76 -m 2048M -smp 2 \
-  -bios /usr/share/qemu-efi-aarch64/QEMU_EFI.fd -device ramfb \
-  -drive if=none,id=d0,format=raw,snapshot=on,file=build/aarch64-mac/Ai-X-Mac-UEFI-ARM64.img \
-  -device virtio-blk-pci,drive=d0 -serial stdio
-```
+See [`docs/APPLE_SILICON_M4_M5_M6_BOOT.md`](docs/APPLE_SILICON_M4_M5_M6_BOOT.md) for boot details on Apple Silicon M4/M5/M6 and QEMU AArch64.
 
-### 4. Booting on Apple Silicon (M4 / M5 / M6)
-See [`docs/APPLE_SILICON_M4_M5_M6_BOOT.md`](docs/APPLE_SILICON_M4_M5_M6_BOOT.md) for the `m1n1` → U-Boot UEFI → `BOOTAA64.EFI` chainload guide and Phase 2 hardware roadmap.
+---
 
-## Honest Status
-Phase 1 is **live-verified in `qemu-system-aarch64 -M virt` (AAVMF)**. It has not yet been tested on physical M4/M5/M6 silicon. See [`README_AI_X_MAC.md`](README_AI_X_MAC.md) and [`docs/pdf/`](docs/pdf/) for full manuals.
+## License & Acknowledgements
+
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [`LICENSE`](LICENSE).
+
+All incorporated upstream software, libraries, fonts, and technical standards — including **KarlSheldon** suite apps (MIT), **AmigaWork** (MIT), **MuJS 1.3.12** (ISC), **Aerion** (`hkdb/aerion`), all 13 **AmigaWeb 2.0** C libraries, **GNU Toolchain/Userland**, **Google Web Fonts** (OFL/Apache-2.0), host-installed **Microsoft TrueType Core Fonts** (EULA, not in Git), **AmigaOS NDK 3.2R4**, and **EA IFF 85** — are fully acknowledged in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
